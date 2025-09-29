@@ -2578,18 +2578,20 @@ local Passed, Statement = pcall(function()
 								end
 							end)
 							
-							-- Close on outside click
+							-- Close on outside click (using logic from another library)
 							InputCheck = utility:CreateConnection(uis.InputBegan, function(Input)
-								if Content.Content.Open and Input.UserInputType == Enum.UserInputType.MouseButton1 then
-									local Mouse = utility:MouseLocation()
-									--
-									if not (Mouse.X > Content_Open_Holder.AbsolutePosition.X and Mouse.Y > Content_Open_Holder.AbsolutePosition.Y and Mouse.X < (Content_Open_Holder.AbsolutePosition.X + Content_Open_Holder.AbsoluteSize.X) and Mouse.Y < (Content_Open_Holder.AbsolutePosition.Y + Content_Open_Holder.AbsoluteSize.Y)) then
-										if not (Mouse.X > Content_Holder.AbsolutePosition.X and Mouse.Y > Content_Holder.AbsolutePosition.Y and Mouse.X < (Content_Holder.AbsolutePosition.X + Content_Holder.AbsoluteSize.X) and Mouse.Y < (Content_Holder.AbsolutePosition.Y + Content_Holder.AbsoluteSize.Y)) then
-											if Content.Content.Open then
-												Content.Section:CloseContent()
-											end
-										end
+								if Input.UserInputType == Enum.UserInputType.MouseButton1 then
+									if not Content.Content.Open then
+										return
 									end
+									
+									-- Check if mouse is over the colorpicker window
+									if utility:IsMouseOverFrame(Content_Open_Holder) then
+										return
+									end
+									
+									-- Close colorpicker if clicked outside
+									Content.Section:CloseContent()
 								end
 							end)
 						end
